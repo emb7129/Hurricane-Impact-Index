@@ -30,7 +30,7 @@
 
 ## How to reproduce
 
-1. Set up [Python version and necessary environment, e.g. conda environment details].
+1. Set up [Use a python conda environment with numpy, xarray, matplotlib, pandas, herbie, and cartopy installed].
 2. Obtain [model, source, initialization, variables, access instructions] and save to `data/` locally. **Do not upload large GRIB/NetCDF data.**
 3. Run [`python path/to/your_processing_script.py`] to create local data outputs.
 4. Run [`python path/to/your_plot_script.py`] to create images for all forecast lead times.
