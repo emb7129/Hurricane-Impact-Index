@@ -1,6 +1,6 @@
 # Accessibility and website QA record
 
-**Website URL:** [https://www.meteo.psu.edu/meteo473/fa26/group9/]
+**Website URL:** https://www.meteo.psu.edu/meteo473/fa26/group9/
 
 | Test | Result and evidence | Changes made |
 |---|---|---|
