@@ -4,8 +4,8 @@
 
 | Group member | Role and specific contributions |
 |---|---|
-| [Ethan Buck] | [Data processing, validation, plotting...] |
-| [Leland Walkley] | [Index methodology, JS interaction...] |
+| Ethan Buck | Data processing, validation, plotting |
+| Leland Walkley | Index methodology, JS interaction |
 
 ## Purpose and audience
 
