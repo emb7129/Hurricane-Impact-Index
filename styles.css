@@ -1,0 +1,111 @@
+/* Hurricane Ida threat index: restyled (jet colormap).
+   Design idea: a calm, chart-paper page with one storm-shaped moment (the hero)
+   and a threat colour ramp (jet: dark blue > blue > cyan > green > yellow > orange > red > dark red) reused as the accent. */
+:root{
+  --gulf:#0b2b3b; --sea:#0e6a86; --sea-dark:#0a5068;
+  --paper:#eef4f6; --card:#ffffff; --ink:#12303e; --muted:#4b6676; --line:#cfdde4;
+  --j0:#000080; --j1:#0000ff; --j2:#00bfff; --j3:#00ff80; --j4:#ffff00; --j5:#ff8000; --j6:#ff0000; --j7:#800000;
+  --t2:#ff8000; --t3:#d11a1a;
+  --jet-stops:var(--j0),var(--j1),var(--j2),var(--j3),var(--j4),var(--j5),var(--j6),var(--j7);
+  --ramp:linear-gradient(90deg,var(--jet-stops));
+  --ramp-v:linear-gradient(180deg,var(--jet-stops));
+  --focus:#d4402b;
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--ink); background:var(--paper);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.65;font-size:1.0625rem;border-top:5px solid transparent;border-image:var(--ramp) 1}
+.wrap{max-width:980px;padding:0 1.25rem;margin:0 auto}
+[hidden]{display:none!important}
+
+/* Header */
+header{background:rgba(238,244,246,.88);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);padding:.8rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header strong{font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;font-weight:700;font-size:1rem;letter-spacing:.01em;color:var(--gulf)}
+nav{display:flex;gap:.4rem}
+nav a{color:var(--gulf);text-decoration:none;font-weight:600;font-size:.95rem;padding:.45rem .9rem;border-radius:999px;transition:background .15s,color .15s}
+nav a:hover{background:var(--gulf);color:#fff}
+
+main{padding-block:2rem 3rem}
+section{margin-bottom:3rem}
+
+/* Typography */
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;color:var(--gulf);margin:0 0 .6em}
+h1{font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;font-weight:700;letter-spacing:-.015em;padding-left:.9rem;position:relative}
+h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:5px;border-radius:3px;background:var(--ramp-v)}
+h3{font-size:1.15rem;font-weight:700}
+p{max-width:68ch;margin:0 0 1em}
+
+/* Hero: isobar rings around a threat-coloured eye */
+section:first-of-type{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 140% at 85% 50%,#124a62 0%,var(--gulf) 60%);
+  color:#e3eef3;border-radius:1.2rem;padding:clamp(2rem,6vw,4.5rem) clamp(1.4rem,5vw,3.5rem);
+}
+section:first-of-type h1{color:#fff;max-width:14ch}
+section:first-of-type p{font-size:1.15rem;max-width:52ch;color:#cfe1e9}
+section:first-of-type::before{
+  content:"";position:absolute;z-index:-1;right:-140px;top:50%;width:620px;height:620px;margin-top:-310px;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 26px,rgba(160,210,225,.22) 26px 28px);
+  -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 72%);mask-image:radial-gradient(circle,#000 30%,transparent 72%);
+  animation:drift 90s linear infinite;
+}
+section:first-of-type::after{
+  content:"";position:absolute;z-index:-1;right:90px;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--j1),var(--j2),var(--j3),var(--j4),var(--j5),var(--j6),var(--j7),var(--j1));
+  -webkit-mask-image:radial-gradient(circle,transparent 38%,#000 40%,#000 52%,transparent 54%);
+  mask-image:radial-gradient(circle,transparent 38%,#000 40%,#000 52%,transparent 54%);
+  animation:drift 40s linear infinite;
+}
+@keyframes drift{to{transform:rotate(360deg)}}
+@media(max-width:700px){section:first-of-type::before{right:-300px;opacity:.6}section:first-of-type::after{right:-30px;top:18%;width:110px;height:110px;margin-top:0;opacity:.8}}
+
+/* Image viewer */
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;box-shadow:0 18px 40px -24px rgba(11,43,59,.35)}
+#hour-label{display:inline-block;margin:0 0 1rem;padding:.35rem .9rem;border-radius:999px;background:var(--gulf);color:#fff;font-size:1rem;font-variant-numeric:tabular-nums}
+.viewer figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.viewer img{display:block;width:100%;height:auto}
+figcaption{padding:.8rem 1rem;font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);background:#fff}
+.error{margin:1rem 0 0;padding:.7rem 1rem;color:#7a1f1f;background:#fde8e4;border-left:4px solid var(--t3);border-radius:0 .4rem .4rem 0}
+
+/* Controls */
+.controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.2rem;margin-top:1.4rem}
+.controls>div{display:grid;gap:.5rem}
+.controls label{font-weight:600;font-size:.95rem;color:var(--gulf)}
+button{background:var(--sea);color:#fff;border:0;padding:.7rem 1.3rem;border-radius:999px;min-height:44px;font:inherit;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+button:hover:not(:disabled){background:var(--sea-dark)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{background:#c5d5dc;color:#52707f;cursor:default}
+
+/* Slider with threat-ramp track */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:var(--ramp);outline-offset:6px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--gulf);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--gulf);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:10px;border-radius:999px;background:var(--ramp)}
+
+/* Focus */
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* Text sections */
+#about,main>section:last-of-type{border-top:1px solid var(--line);padding-top:2rem}
+.note{color:var(--sea);font-size:.9rem;font-weight:700}
+.warning{padding:.8rem 1.1rem;background:#fff1d9;border-left:4px solid var(--t2);border-radius:0 .4rem .4rem 0}
+
+/* Footer */
+footer{background:var(--gulf);color:#b9cfd9;padding:1.6rem 0;text-align:center;font-size:.92rem;border-top:5px solid transparent;border-image:var(--ramp) 1}
+
+/* Skip link */
+.skip-link{position:absolute;left:-10000px}
+.skip-link:focus{left:.5rem;top:.5rem;background:#fff;padding:.9rem 1.2rem;border-radius:.5rem;z-index:10}
+
+@media(max-width:640px){
+  header .wrap{flex-direction:column;align-items:flex-start;gap:.4rem}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls>div{grid-column:1/-1;grid-row:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  section:first-of-type::before,section:first-of-type::after{animation:none}
+}
