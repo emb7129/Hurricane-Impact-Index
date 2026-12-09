@@ -13,15 +13,15 @@
 
 ## Method
 
-- **Model / dataset:** [GFS / Init: 2021-08-26]
-- **Variables and units:** [Wind speed (and their components)], [Precipitable water], [Wind gusts], [CAPE (Convective Available Potential Energy]
-- **Index function:** [`meteo473/473_fa26_group9/threat_index.py` + Each variable is roughly weighted like so: 60% wind threat score (weighted 70% of sust wind speed and 30% gusts), 30% moisture threat (PWAT), and lastly 10% CAPE. ]
-- **Scale interpretation:** [A high value of over ~75 generally indicates a major hurricane of some sort, while values closer to the 30-60 can represent more mild tropical cyclones and even other types of systems can pull values of this level.]
-- **Limitations:** [Our method does not capture a storm surge threat, and the formula itself is not exactly selected by historical threats but more so by choice. The index has not been tested on a large number of historical events either. As such it's accuracy has not been verified to a satisfactory level for widespread use.]
+- **Model / dataset:** GFS / Init: 2021-08-26
+- **Variables and units:** Wind speed (and their components)], [Precipitable water], [Wind gusts], [CAPE (Convective Available Potential Energy
+- **Index function:** `meteo473/473_fa26_group9/threat_index.py` + Each variable is roughly weighted like so: 60% wind threat score (weighted 70% of sust wind speed and 30% gusts), 30% moisture threat (PWAT), and lastly 10% CAPE.
+- **Scale interpretation:** A high value of over ~75 generally indicates a major hurricane of some sort, while values closer to the 30-60 can represent more mild tropical cyclones and even other types of systems can pull values of this level.
+- **Limitations:** Our method does not capture a storm surge threat, and the formula itself is not exactly selected by historical threats but more so by choice. The index has not been tested on a large number of historical events either. As such it's accuracy has not been verified to a satisfactory level for widespread use.
 
 ## Results
 
-[One high end result produced was is near when Hurricane Ida was making landfall on the 29th of August in the United States, with index values reaching close to 100 or perhaps maxing out the scale. A more low end result produced by the index was produced perhaps by the precursor system of Hurricane Nicholas, about a week after Huricane Ida made landfall in the United States with values approaching no more than 60 on the index. You'll see each scenario in the images below.]
+One high end result produced was is near when Hurricane Ida was making landfall on the 29th of August in the United States, with index values reaching close to 100 or perhaps maxing out the scale. A more low end result produced by the index was produced perhaps by the precursor system of Hurricane Nicholas, about a week after Huricane Ida made landfall in the United States with values approaching no more than 60 on the index. You'll see each scenario in the images below.
 
 ![Hurricane_Ida](threat_090.png)
 ![Low end threat](threat_228.png)
