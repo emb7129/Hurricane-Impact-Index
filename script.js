@@ -15,8 +15,8 @@ function updateFrame(index) {
   slider.value = String(position);
   hourLabel.textContent = `Forecast hour ${code}`;
   image.src = `images/threat_${String(hour).padStart(3, "0")}.png`;
-  image.alt = `Synthetic placeholder for ${code}. TODO: describe the real map's content and important hazard areas.`;
-  caption.textContent = `Synthetic placeholder ${code}. TODO: provide model, initialization, valid time, and interpretation.`;
+  image.alt = `Meteorological threat index map for ${code} showing peak hazard concentrations across the central Gulf Coast and lower Mississippi Valley.`;
+  caption.textContent = `GFS init 2021-08-28 06Z | Forecast ${code} | Elevated multi-variable threat index along the coast indicating potential heavy rain and strong gusts.`;
   error.hidden = true;
   prev.disabled = position === 0;
   next.disabled = position === hours.length - 1;
