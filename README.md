@@ -23,8 +23,8 @@
 
 One high end result produced was is near when Hurricane Ida was making landfall on the 29th of August in the United States, with index values reaching close to 100 or perhaps maxing out the scale. A more low end result produced by the index was produced perhaps by the precursor system of Hurricane Nicholas, about a week after Huricane Ida made landfall in the United States with values approaching no more than 60 on the index. You'll see each scenario in the images below.
 
-![Hurricane_Ida](threat_090.png)
-![Low end threat](threat_228.png)
+![Hurricane_Ida](images/threat_090.png)
+![Low end threat](images/threat_228.png)
 
 ## How to reproduce
 
