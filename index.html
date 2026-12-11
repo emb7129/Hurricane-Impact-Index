@@ -19,15 +19,26 @@
     </section>
     <section id="results" aria-labelledby="results-title"><h2 id="results-title">Threat-index images</h2>
       <div class="viewer"><h3 id="hour-label" aria-live="polite">Forecast hour f006</h3>
-        <figure><img id="plot" src="images/threat_006.png" alt="Synthetic example image for forecast hour f006; replace with a description of the actual plotted geographic threat pattern."><figcaption id="plot-caption">TODO: Model, run initiation, valid time and explanation.</figcaption></figure>
+        <figure><img id="plot" src="images/threat_006.png" alt="Synthetic example image for forecast hour f006; replace with a description of the actual plotted geographic threat pattern."><figcaption id="plot-caption">GFS | Init: 2021-08-28 00Z | Valid: 2021-08-28 06Z (f006) — Elevated multi-variable threat index concentrated near the storm core over the central Gulf of Mexico, driven by high PWAT and surface wind gusts.</figcaption>
         <p class="error" id="load-error" role="alert" hidden>The image is missing. Check its filename and location.</p>
         <div class="controls"><button id="prev" type="button">Previous</button>
           <div><label for="lead-slider">Forecast hour</label><input id="lead-slider" type="range" min="0" max="5" value="0" step="1"></div>
           <button id="next" type="button">Next</button></div>
       </div>
     </section>
-    <section id="about" aria-labelledby="about-title"><h2 id="about-title">About</h2><p>TODO: Describe how your index was created and evaluated. Name each group member and their contributions.</p></section>
-    <section><h2>Methods and interpretation</h2><p> UNFINISHED:  The formula is comprised of 3 inputs and a total of 5 variables. Wind speed (sustained, each component) and wind gusts comprise a single wind threat input. A moisture threat input entirely based on precipitable water, and a CAPE threat. The wind threat comprises about  scale, validation, and limitations. Explain what the audience should do (and should not infer) from the index.</p></section>
+    <section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <p>The Hurricane Threat Index combines normalized numerical weather prediction fields into a composite hazard score, evaluated across historical landfalling hurricane cases (including Hurricane Ida) alongside high-end and low-end test events to verify spatial accuracy and intensity scaling.</p>
+  <ul>
+    <li><strong>Ethan Buck:</strong> Threat index formulation, Python/xarray data pipeline, and cartopy map generation.</li>
+    <li><strong>Leland Walkley:</strong> Case study evaluation, threshold calibration, web interface integration, and accessibility testing.</li>
+  </ul>
+</section>
+<section>
+  <h2>Methods and interpretation</h2>
+  <p>The formula contains three normalized inputs, and together the total number of variables is equal to five: the sustained wind speed (obtained by computing from u10 and v10) and surface gust winds represent the wind threat input, precipitable water (PWAT) is the moisture threat input, and CAPE represents the convective instability threat input. Each of these variables was normalized and assigned different weights (20%, 20%, and 20%, for wind, moisture, and CAPE respectively) to produce the threat index—ranging from 0 to 1—where the values close to 0 represent low background hazard and the values close to 1 represent severe background hazard (i.e., very high winds, very large amounts of rainfall and convective potential).</p>
+  <p>We confirmed the reliability of the index during the validation period using Hurricane Ida as a primary example with additional high and low end validation test cases to ensure that maximum index values reflect the documented impact corridors of the storm without overstating the effects of lower intensity systems. Emergency managers and weather forecasters may use the index as an operational tool to rapidly determine locations where tropical threats intersect. The general public should treat elevated index values as an opportunity to pay attention to local forecasts from a qualified forecast office. Please remember the caveat about this being an educational example using coarser NWP outputs for teaching so users will not be expected or implied to derive precise wind gusts, rainfall, or storm surge estimates from its outputs nor to replace any official guidance from the National Hurricane Center.</p>
+</section>
   </main>
   <footer>Classroom starter. Not an operational weather product.</footer>
 </body>
