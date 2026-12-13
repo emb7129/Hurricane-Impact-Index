@@ -52,7 +52,7 @@ One high end result produced was is near when Hurricane Ida was making landfall 
 ## Site / code links
 
 - Website: https://www.meteo.psu.edu/meteo473/fa26/group9/
-- GitHub repository: [actual URL]
+- GitHub repository: https://github.com/emb7129/Hurricane-Impact-Index
 
 ## License
 
