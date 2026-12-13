@@ -4,7 +4,7 @@
 
 | Test | Result and evidence | Changes made |
 |---|---|---|
-| Tab through page, buttons and slider; use keyboard arrow keys | [ ] | [ ] |
+| Tab through page, buttons and slider; use keyboard arrow keys | Tab works as intended, arrow keys work as intended too. | No changes needed |
 | Resize to phone screen; verify no horizontal scrolling or text clipping | [ ] | [ ] |
 | Confirm readable contrast and visible keyboard focus | [ ] | [ ] |
 | Every image has meaningful text alternative and accurate caption | [ ] | [ ] |
