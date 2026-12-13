@@ -13,7 +13,7 @@
 
 **Member 2: Leland Walkley**
 
-- Files, sections and tasks I directly contributed: Worked on 'index.html', 'README.md', to add necessary information to each file (methodology, purpose, ect) and help with image pathing. 
+- Files, sections and tasks I directly contributed: Worked on index.html, README.md, to add necessary information to each file (methodology, purpose, ect) and help with image pathing. 
 - How I tested the parts I worked on: I looked the chrome preview and to ensure changes were properly along with checking for errors.
 - One specific choice I made and why: We ultimately made the main the focus the hurricane index and the website is intentionally very simple for that reason. 
 - AI tools used (or "none"): chatgpt 
